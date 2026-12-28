@@ -174,7 +174,7 @@ warpToReference <- function(source, destination, reference, clip,
     } # end  new file options:  if(!overlay)
 
     if (!missing(clip))
-      opts <- c(opts, "-cutline", clip, " ")
+      opts <- c(opts, "-cutline", clip)
 
     opts <- c(opts, "-r", method)
 

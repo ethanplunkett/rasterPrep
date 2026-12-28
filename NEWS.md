@@ -1,3 +1,19 @@
+## rasterPrep 0.2.0.9004
+
+ * Fix `makeNiceTif()` error caused by a duplicated `-stats` option passed to
+ `gdal_translate` whenever `stats = TRUE` (the default).
+
+ * Remove dependency on the `gdal_rasterize` system utility from
+ `makeReference()` by adding an **sf**-based path, matching the other
+ functions.
+
+ * Fix `warpToReference()` error when using the `clip` argument, caused by a
+ stray option passed to `gdalwarp`.
+
+ * Fix `copyTif()` corrupting sidecar file paths containing characters with
+ special meaning in a regular expression (e.g. the backslashes in a UNC
+ path), which could cause `addVat()` to fail.
+
 ## rasterPrep 0.2.0.9003
 
  * Fix issue (#11) with `addVat()` that caused it to fail when there is already
