@@ -102,7 +102,7 @@ the type and reset the values of the NA cell to the new \code{noDataValue}.
 
 This is a wrapper to the \code{gdaltranslate} command line utility coupled with
 \code{\link[=addOverviews]{addOverviews()}} and \code{\link[=addVat]{addVat()}}.  For finer control over
-translation see \code{\link[gdalUtilities:gdal_translate]{gdalUtilities::gdal_translate()}}.
+translation see \code{\link[sf:gdal_utils]{sf::gdal_utils()}} (\code{util = "translate"}).
 
 If you intend to create a color table for a categorical raster first call
 \code{\link[=addColorTable]{addColorTable()}} and then pass the \code{.vrt} file it creates to this function.

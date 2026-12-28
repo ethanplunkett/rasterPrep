@@ -73,7 +73,7 @@ polygons within \code{clip} set to no data.
 \details{
 This is a convenience wrapper to gdalwarp that facilitates making raster data
 align with other raster data while attempting to set many options to sensible
-defaults.  \code{\link[gdalUtilities:gdalwarp]{gdalUtilities::gdalwarp()}} provides direct access to all
+defaults.  \code{\link[sf:gdal_utils]{sf::gdal_utils()}} (\code{util = "warp"}) provides direct access to all
 the options.
 
 Clipping and reprojecting in a single step may result

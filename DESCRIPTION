@@ -1,7 +1,7 @@
 Package: rasterPrep
 Type: Package
 Title: Package to prepare raster datasets for analysis or viewing
-Version: 0.2.0.9004
+Version: 0.2.0.9005
 Author: Ethan Plunkett
 Maintainer: Ethan Plunkett <eplunkett@eco.umass.edu>
 Description: A package for preparing raster data for analysis and viewing. 
@@ -23,8 +23,7 @@ Suggests:
   remotes,
   knitr,
   rmarkdown,
-  gdalUtilities,
-  testthat (>= 3.0.0), 
+  testthat (>= 3.0.0),
   withr
 VignetteBuilder: knitr
 URL: https://github.com/ethanplunkett/rasterPrep
