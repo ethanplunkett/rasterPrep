@@ -19,7 +19,7 @@ test_that("warpToReference works", {
   expect_equal(as.vector(terra::ext(rr)), as.vector(terra::ext(r1)))
 
   # With clip
-  warpToReference(elev, elev2, reference = ref, clip = shp)
+  expect_no_error(warpToReference(elev, elev2, reference = ref, clip = shp))
   r2 <- terra::rast(elev2)
 
   # verify that there are no values beyond the clip mask
