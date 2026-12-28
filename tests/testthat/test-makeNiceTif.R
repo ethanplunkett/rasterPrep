@@ -43,3 +43,19 @@ test_that("makeNiceTif works", {
   expect_equal(sf::gdal_crs(tif), sf::gdal_crs(source))
 
 })
+
+test_that("makeNiceTif does not pass a duplicate -stats option to gdal_translate", {
+  # Regression test for a bug where the default `stats = TRUE` caused
+  # "-stats" to be appended to the gdal_translate options twice, which
+  # fails with "GDAL Error 1: Duplicate argument -stats" on current
+  # GDAL / sf versions.
+  dir <- withr::local_tempdir("makeNiceTif-stats")
+  source <- system.file("ex/elev.tif", package = "terra")
+  tif <- file.path(dir, "elev.tif")
+
+  expect_no_error(makeNiceTif(source, destination = tif,
+                              buildOverviews = FALSE,
+                              vat = FALSE,
+                              stats = TRUE))
+  expect_true(file.exists(tif))
+})

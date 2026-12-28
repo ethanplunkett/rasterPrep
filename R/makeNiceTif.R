@@ -122,7 +122,6 @@ makeNiceTif <- function(source, destination, type, overwrite = FALSE,
 
     opts <- character(0)
     opts <- c(opts,
-              "-stats",
               "-co", "compress=LZW",
               "-co", "TFW=YES",
               "-co", "TILED=YES")
@@ -151,7 +150,7 @@ makeNiceTif <- function(source, destination, type, overwrite = FALSE,
     # Execute with shell commands
 
     qc <- '"'
-    command <- paste0("gdal_translate -stats -co compress=LZW -co ",
+    command <- paste0("gdal_translate -co compress=LZW -co ",
                       "TFW=YES -co TILED=YES ",
                       qc, source, qc, " ", qc, destination, qc, " ")
 
