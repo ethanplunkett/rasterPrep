@@ -25,7 +25,12 @@ copyTif <- function(from, to, includeVrt = TRUE, overwrite = FALSE) {
   a <- gsub(".tif$", "", from, ignore.case = TRUE)
   b <- gsub(".tif$", "", to, ignore.case = TRUE)
 
-  new <- gsub(a, b, targets, ignore.case = TRUE)
+  # Replace the literal `a` prefix of each target with `b`. This is done
+  # with substring() rather than gsub(a, b, targets) because `a` (a file
+  # path) may contain regex metacharacters, e.g. the backslashes of a UNC
+  # path, which gsub would otherwise interpret as regex syntax instead of
+  # literal characters.
+  new <- paste0(b, substring(targets, nchar(a) + 1))
   if (rasterPrepOptions()$verbose)
     print(data.frame(from = targets, to = new))
   file.copy(from = targets, to = new, overwrite = overwrite)
