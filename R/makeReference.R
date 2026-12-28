@@ -184,38 +184,60 @@ makeReference <- function(polyFile, destination, cellsize,  burn = 1,
 
   stopifnot(grepl(".tif$", destination, ignore.case = TRUE))
 
-  command <- "gdal_rasterize"
-  command <- paste0(command, " -burn ", burn,
-                    " -te ", xmin, " ", ymin, " ", xmax, " ", ymax)
-  command <- paste0(command, " -tr ", cellsize, " ", cellsize)
-  command <- paste0(command, " -ot byte")
-  command <- paste0(command, " -a_nodata ", 255)
-  command <- paste0(command, " ", polyFile, " ", destination)
+  usesf <- rasterPrepOptions()$usesf
 
-  # Temporarily reset the PROJ_LIB environmental setting for system call
-  # (if indicated by settings)
-  oprojlib <- Sys.getenv("PROJ_LIB")
-  ogdaldata <- Sys.getenv("GDAL_DATA")
-  if (rasterPrepSettings$resetLibs) {
-    Sys.setenv(PROJ_LIB = rasterPrepSettings$projLib)
-    Sys.setenv(GDAL_DATA = rasterPrepSettings$gdalData)
-    on.exit({
-      Sys.setenv(PROJ_LIB = oprojlib)
-      Sys.setenv(GDAL_DATA = ogdaldata)
-    })
-  }
-  if (verbose)
-    cat("Rasterizing polygon to new extent with system command:\n",
-        command, "\n")
-  a <- system(command = command, intern = TRUE, wait = TRUE)
-  a <-  gsub("[[:blank:]]", " ", a)
-  if (!grepl("- done.[[:blank:]]*$", a[length(a)])) {
-    stop("An error might have occured.  The function returned: ", a)
-  }
+  if (usesf) {
+
+    opts <- c("-burn", burn,
+              "-te", xmin, ymin, xmax, ymax,
+              "-tr", cellsize, cellsize,
+              "-ot", "byte",
+              "-a_nodata", 255)
+
+    if (verbose) {
+      cat("Rasterizing polygon to new extent with sf::gdal_utils and ",
+          "arguments:\n", sep = "")
+      print(utils::str(opts))
+    }
+
+    sf::gdal_utils(util = "rasterize", source = polyFile,
+                   destination = destination, options = as.character(opts))
+
+  } else {
+    # Execute with shell commands
+
+    command <- "gdal_rasterize"
+    command <- paste0(command, " -burn ", burn,
+                      " -te ", xmin, " ", ymin, " ", xmax, " ", ymax)
+    command <- paste0(command, " -tr ", cellsize, " ", cellsize)
+    command <- paste0(command, " -ot byte")
+    command <- paste0(command, " -a_nodata ", 255)
+    command <- paste0(command, " ", polyFile, " ", destination)
+
+    # Temporarily reset the PROJ_LIB environmental setting for system call
+    # (if indicated by settings)
+    oprojlib <- Sys.getenv("PROJ_LIB")
+    ogdaldata <- Sys.getenv("GDAL_DATA")
+    if (rasterPrepSettings$resetLibs) {
+      Sys.setenv(PROJ_LIB = rasterPrepSettings$projLib)
+      Sys.setenv(GDAL_DATA = rasterPrepSettings$gdalData)
+      on.exit({
+        Sys.setenv(PROJ_LIB = oprojlib)
+        Sys.setenv(GDAL_DATA = ogdaldata)
+      })
+    }
+    if (verbose)
+      cat("Rasterizing polygon to new extent with system command:\n",
+          command, "\n")
+    a <- system(command = command, intern = TRUE, wait = TRUE)
+    a <-  gsub("[[:blank:]]", " ", a)
+    if (!grepl("- done.[[:blank:]]*$", a[length(a)])) {
+      stop("An error might have occured.  The function returned: ", a)
+    }
+  } # end use shell command (!usesf)
 
   if (!file.exists(destination))
-    stop("gdal_rasterize failed to produce a file:", destination,
-         " System call returned: ", a)
+    stop("gdal_rasterize failed to produce a file:", destination)
 
   d <- terra::rast(destination)
   if (terra::crs(d) == "")
