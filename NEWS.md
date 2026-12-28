@@ -1,3 +1,10 @@
+## rasterPrep 0.2.0.9005
+
+ * Drop the **gdalUtilities** dependency. The vignette now uses
+ `sf::gdal_utils(util = "vectortranslate")` instead of
+ `gdalUtilities::ogr2ogr()`, and doc links that pointed to **gdalUtilities**
+ now point to `sf::gdal_utils()` instead.
+
 ## rasterPrep 0.2.0.9004
 
  * Fix `makeNiceTif()` error caused by a duplicated `-stats` option passed to
