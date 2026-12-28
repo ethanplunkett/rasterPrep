@@ -39,7 +39,7 @@
 #'
 #' This is a wrapper to the `gdaltranslate` command line utility coupled with
 #' [addOverviews()] and [addVat()].  For finer control over
-#' translation see [gdalUtilities::gdal_translate()].
+#' translation see [sf::gdal_utils()] (`util = "translate"`).
 #'
 #' If you intend to create a color table for a categorical raster first call
 #' [addColorTable()] and then pass the `.vrt` file it creates to this function.

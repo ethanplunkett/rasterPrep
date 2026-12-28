@@ -7,7 +7,7 @@
 #'
 #' This is a convenience wrapper to gdalwarp that facilitates making raster data
 #' align with other raster data while attempting to set many options to sensible
-#' defaults.  [gdalUtilities::gdalwarp()] provides direct access to all
+#' defaults.  [sf::gdal_utils()] (`util = "warp"`) provides direct access to all
 #' the options.
 #'
 #' Clipping and reprojecting in a single step may result

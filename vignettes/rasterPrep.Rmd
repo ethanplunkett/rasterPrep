@@ -57,7 +57,6 @@ with the reference, or overlay vector data on raster data.
 Load packages
 ```{r, echo = TRUE, message = FALSE, warning = FALSE}
 library(rasterPrep)
-library(gdalUtilities)  # for ogr2ogr() used to reproject vector Shapefiles
 library(terra)  # for crs() and rast()
 ```
 
@@ -206,8 +205,9 @@ plot(slope)
 
 ### 4. Rasterize vector to match the reference
 
-Transform vector inputs to match the reference. 
-This code uses the 'ogr2ogr()' function within the gdalUtilities R package. 
+Transform vector inputs to match the reference.
+This code uses `sf::gdal_utils()`'s `"vectortranslate"` utility (the
+equivalent of `ogr2ogr`) to reproject the Shapefile.
 You could also use the **sf** package to read in the vector data, reproject, and
 write out to a new Shapefile.
 
@@ -215,7 +215,8 @@ write out to a new Shapefile.
 refProj <- terra::crs(terra::rast(out$ref))  # well known text of projection
 projFile <- file.path(outDir, "refproj.txt")
 cat(refProj, file = projFile)   # well known text in file
-gdalUtilities::ogr2ogr(input$roads, out$roadLines, t_srs = projFile)
+sf::gdal_utils(util = "vectortranslate", source = input$roads,
+               destination = out$roadLines, options = c("-t_srs", projFile))
 ```
 
 **Road class**
