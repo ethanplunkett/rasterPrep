@@ -1,3 +1,7 @@
+## rasterPrep 0.2.0.9006
+
+ * Add a GitHub Actions `R CMD check` workflow and README badge.
+
 ## rasterPrep 0.2.0.9005
 
  * Drop the **gdalUtilities** dependency. The vignette now uses
