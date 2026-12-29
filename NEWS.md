@@ -1,3 +1,12 @@
+## rasterPrep 0.2.0.9007
+
+ * Make the `addOverviews()` and `makeReference()` tests robust to
+ GDAL-version/platform differences that were causing CI failures: the
+ `addOverviews()` test now checks structural properties (overview pixels
+ drawn from source values, average resampling reducing standard deviation)
+ instead of an exact pixel-value snapshot, and the `makeReference()`
+ snapshot now rounds the extent to avoid floating-point display noise.
+
 ## rasterPrep 0.2.0.9006
 
  * Add a GitHub Actions `R CMD check` workflow and README badge.

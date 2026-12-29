@@ -8,7 +8,10 @@ test_that("makeReference works", {
   info <- sf::gdal_utils(source = ref, quiet = TRUE)
 
   r <- terra::rast(ref)
-  expect_snapshot(terra::ext(r))
+  # Round before snapshotting: the raw extent can differ from GDAL version
+  # to GDAL version by floating-point noise far below any meaningful
+  # precision (e.g. 6.534 vs 6.5339999999999998).
+  expect_snapshot(round(terra::ext(r), 6))
   expect_equal(terra::xres(r), 0.009)
   expect_equal(terra::yres(r), 0.009)
   expect_equal(as.numeric(unique(terra::values(r))), c(NA, 1)) # only 1 and NA
