@@ -55,10 +55,16 @@ test_that("rasterPrep() addOverviews() works", {
   if (FALSE)
     terra::plot(averageover)
 
-  # Compare a selection of pixels from the nearest neighbor and average
-  # overviews
-  comparison <- cbind(nearsamp, avgrsamp)
-  names(comparison) <- c("nearest", "average")
-  expect_snapshot(comparison)
+  # Compare the nearest neighbor and average overviews. The raw pixel
+  # values depend on the GDAL version/platform building the overviews, so
+  # check structural properties instead of an exact snapshot: nearest
+  # neighbor resampling should reproduce actual source pixel values
+  # (no interpolation), while average resampling should smooth them out,
+  # giving a sample of pixels a lower standard deviation.
+  sourceVals <- unique(terra::values(terra::rast(f)))
+  nearsamp <- as.numeric(unlist(nearsamp))
+  avgrsamp <- as.numeric(unlist(avgrsamp))
+  expect_true(all(nearsamp %in% sourceVals))
+  expect_true(sd(avgrsamp) < sd(nearsamp))
 
 })

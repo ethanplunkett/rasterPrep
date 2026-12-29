@@ -1,5 +1,9 @@
 # rasterPrep
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/ethanplunkett/rasterPrep/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ethanplunkett/rasterPrep/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 **rasterPrep** prepares raster data for analysis or modeling 
 within R; and (after modeling) prepares output raster data for viewing in 
 GIS software. 
